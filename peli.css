@@ -83,6 +83,12 @@ span{
   cursor: pointer;
 }
 
+/* Make sure .card-inner fills the outer card */
+.card-inner {
+  width: 100%;
+  height: 100%;
+}
+
 .card-front,
 .card-back {
   width: 100%;
@@ -92,6 +98,8 @@ span{
   align-items: center;
   font-size: 2.5rem;
   border-radius: 8px;
+  border: 2px solid #7597de;
+  box-sizing: border-box;
 }
 
 .card-front {
