@@ -12,6 +12,15 @@ startButton.addEventListener('click', () => {
 function gameStart(){
 
 }
+
+
 function createGameBoard(size) {
+    
+}
+function createCard(){
+
+}
+
+function shuffleCards(){
     
 }
