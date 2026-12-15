@@ -40,3 +40,12 @@ main {
     border-radius: 1.5rem;
     padding: 1rem;
 }
+
+#instructions-list {
+    display: inline-block;
+    text-align: left;
+}
+
+#instructions-section > p {
+    text-align: center;
+}
