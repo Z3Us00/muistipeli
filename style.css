@@ -1,0 +1,193 @@
+/* =========================
+   YLEISET ASETUKSET
+   ========================= */
+
+:root {
+    --taustavari: #c2c5f8;
+    --korttitausta: #ffffff;
+    --tekstivari: #222222;
+    --korostusvari: #4a90e2;
+    --korostus-hover: #357abd;
+    --kortin-tausta: #6875d9;
+    --reunus: #333333;
+    --oikein: #69b578;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 2rem;
+    background-color: var(--taustavari);
+    color: var(--tekstivari);
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+
+/* =========================
+   PELIN PÄÄALUE
+   ========================= */
+
+.game-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: var(--korttitausta);
+    border-radius: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 2.5rem;
+}
+
+
+/* =========================
+   PELIN ASETUKSET
+   ========================= */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+select,
+button {
+    padding: 0.7rem 1rem;
+    border: 2px solid var(--reunus);
+    border-radius: 0.6rem;
+    font-size: 1rem;
+}
+
+button {
+    background-color: var(--korostusvari);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--korostus-hover);
+}
+
+
+/* =========================
+   PELIN TILASTOT
+   ========================= */
+
+.stat {
+    padding: 0.7rem 1rem;
+    background-color: var(--taustavari);
+    border-radius: 0.6rem;
+    font-weight: bold;
+}
+
+#game-message {
+    min-height: 1.5rem;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+
+/* =========================
+   PELIRUUDUKKO
+   ========================= */
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 650px;
+    margin: 1.5rem auto;
+}
+
+
+/* =========================
+   PELIKORTIT
+   ========================= */
+
+.memory-card {
+    aspect-ratio: 1 / 1;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+}
+
+.memory-card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid var(--reunus);
+    border-radius: 0.8rem;
+    backface-visibility: hidden;
+    font-size: 2rem;
+}
+
+.card-back {
+    background-color: var(--kortin-tausta);
+    color: white;
+}
+
+.card-front {
+    background-color: var(--korttitausta);
+    transform: rotateY(180deg);
+}
+
+.memory-card.matched .card-front {
+    background-color: var(--oikein);
+}
+
+
+/* =========================
+   MOBIILINÄKYMÄ
+   ========================= */
+
+@media (max-width: 600px) {
+    body {
+        padding: 0.5rem;
+    }
+
+    .game-container {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    #game-board {
+        gap: 7px;
+    }
+
+    .card-front,
+    .card-back {
+        font-size: 1.4rem;
+    }
+
+    .controls {
+        gap: 0.5rem;
+    }
+}
