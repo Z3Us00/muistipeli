@@ -13,6 +13,13 @@ p{
     justify-content: center;
     align-items: center;
     gap: 1rem;
+    background-color: #140530;
+}
+.wrapper{
+    width: max-content;
+    padding: 1rem;
+    border-radius: 1rem;
+    margin-inline: auto;
 }
 .game-stat{
     display: flex;
