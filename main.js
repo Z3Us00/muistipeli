@@ -8,6 +8,10 @@ const movesCount = 0;
 startButton.addEventListener('click', () => {
     gameStart();
 });
+
 function gameStart(){
 
+}
+function createGameBoard(size) {
+    
 }
