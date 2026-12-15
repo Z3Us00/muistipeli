@@ -1,5 +1,8 @@
 body{
     text-align: center;
+    background-color: #1e0946;
+    color: #fff;
+    margin: 0;
 }
 p{
     margin: 0;
@@ -11,9 +14,53 @@ p{
     align-items: center;
     gap: 1rem;
 }
-
 .game-stat{
     display: flex;
     flex-direction: row;
     justify-content: center;
 }
+header{
+    background-color: black;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+a{
+    text-decoration: none;
+    color: #ffc400;
+    &:hover{
+        color: darkorange;
+    }
+}
+ul
+{
+    list-style-type: none;
+    padding: 0;
+}
+footer{
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: black;
+    width: auto;
+}
+
+button{
+    background-color: #ffc400;
+    color: black;
+    border: 3px solid orange;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border-radius: 8px;
+    &:hover{
+        background-color: orange;
+    }
+    &:active{
+        transform: scale(0.97);
+    }
+}
+
+span{
+    margin-left: 0.25rem;
+}   
