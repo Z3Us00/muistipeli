@@ -1,69 +1,38 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Hauska muistipeli, jossa pääset testaamaan muistiasi.">
-    <meta name="author" content="Projektiryhmä">
-    <title>Muistipeli - Etusivu</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muistipeli</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="peli.js" defer></script>
 </head>
-
 <body>
+  <main class="game-container">
+    <h1>Muistipeli</h1>
 
-    <header id="site-header">
+    <section class="controls" aria-label="Pelin asetukset ja tilastot">
+      <label for="game-size">Pelialue:</label>
+      <select id="game-size">
+        <option value="4x4" selected>4×4</option>
+        <option value="4x6">4×6</option>
+        <option value="6x6">6×6</option>
+      </select>
 
-        <h1>Muistipeli</h1>
+      <div class="stat">
+        Napautukset: <span id="moves-count">0</span>
+      </div>
 
-        <nav id="nav-menu">
-            <ul>
-                <li><a href="index.html">Etusivu</a></li>
-                <li><a href="peli.html">Pelaa</a></li>
-            </ul>
-        </nav>
+      <div class="stat">
+        Aika: <span id="timer">00:00</span>
+      </div>
 
-    </header>
+      <button id="restart-button" type="button">Uusi peli</button>
+    </section>
 
-    <main id="home-page">
+    <p id="game-message" role="status" aria-live="polite"></p>
 
-        <section id="welcome-section">
-
-            <h2 id="welcome-title">Tervetuloa pelaamaan muistipeliä!</h2>
-
-            <p id="welcome-text">
-                Testaa muistiasi ja löydä kaikki samanlaiset kuvaparit.
-                Kuinka nopeasti löydät kaikki parit?
-            </p>
-
-            <a href="peli.html" id="play-button">Aloita pelaaminen</a>
-
-        </section>
-
-        <section id="instructions-section">
-
-            <h2 id="instructions-title">Pelin ohjeet</h2>
-
-            <ol id="instructions-list">
-                <li>Valitse pelialueen koko pelisivulta.</li>
-                <li>Käännä kaksi korttia kerrallaan.</li>
-                <li>Yritä löytää kaksi samanlaista kuvaa.</li>
-                <li>Jos kuvat ovat samat, kortit jäävät näkyviin.</li>
-                <li>Jos kuvat ovat erilaiset, kortit kääntyvät takaisin.</li>
-                <li>Jatka, kunnes kaikki kuvaparit on löydetty.</li>
-            </ol>
-
-            <p>
-                Tavoitteena on löytää kaikki parit mahdollisimman
-                vähillä napautuksilla ja mahdollisimman nopeasti!
-            </p>
-
-        </section>
-
-    </main>
-
-    <footer id="site-footer">
-        <p>Muistipeli &copy; Ville Henri Juuso 2026</p>
-    </footer>
-
+    <section id="game-board" aria-label="Muistipelin pelialue"></section>
+  </main>
 </body>
 </html>
